@@ -1,0 +1,80 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+    :root {
+        color-scheme: light;
+        --app-ink: 15 23 42;
+        --app-mist: 241 245 249;
+        --app-line: 226 232 240;
+        --app-brand: 14 116 144;
+        --app-brand-deep: 21 94 117;
+        --app-sun: 245 158 11;
+    }
+
+    html {
+        scroll-behavior: smooth;
+    }
+
+    body {
+        @apply bg-slate-100 text-slate-900 antialiased;
+        background-image:
+            radial-gradient(circle at top left, rgba(var(--app-brand), 0.14), transparent 28%),
+            radial-gradient(circle at top right, rgba(var(--app-sun), 0.16), transparent 22%),
+            linear-gradient(180deg, #f8fafc 0%, #eef4f7 100%);
+    }
+
+    ::selection {
+        background-color: rgba(var(--app-brand), 0.18);
+        color: rgb(var(--app-ink));
+    }
+
+    [type='text'],
+    [type='email'],
+    [type='password'],
+    [type='date'],
+    [type='number'],
+    [type='url'],
+    textarea,
+    select {
+        @apply border-slate-300 bg-white/90 text-slate-900 shadow-sm;
+    }
+
+    [type='text']:focus,
+    [type='email']:focus,
+    [type='password']:focus,
+    [type='date']:focus,
+    [type='number']:focus,
+    [type='url']:focus,
+    textarea:focus,
+    select:focus {
+        border-color: rgb(var(--app-brand));
+        box-shadow: 0 0 0 3px rgba(var(--app-brand), 0.14);
+    }
+}
+
+@layer components {
+    .app-shell {
+        @apply min-h-screen;
+        background-image:
+            radial-gradient(circle at top, rgba(255, 255, 255, 0.72), transparent 35%);
+    }
+
+    .app-header-panel {
+        @apply border-b shadow-sm backdrop-blur;
+        border-color: rgba(255, 255, 255, 0.6);
+        background-color: rgba(255, 255, 255, 0.75);
+    }
+
+    .app-glass-card {
+        @apply rounded-2xl border shadow-sm backdrop-blur;
+        border-color: rgba(255, 255, 255, 0.7);
+        background-color: rgba(255, 255, 255, 0.86);
+    }
+
+    .app-soft-panel {
+        @apply rounded-2xl border border-slate-200 shadow-sm;
+        background-color: rgba(255, 255, 255, 0.92);
+    }
+}
