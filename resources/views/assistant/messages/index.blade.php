@@ -3,7 +3,7 @@
         <div class="flex items-center justify-between gap-4">
             <div>
                 <h2 class="font-semibold text-xl text-gray-800 leading-tight">
-                    {{ __('Messages') }}
+                    {{ __('Message') }}
                 </h2>
                 <p class="mt-1 text-sm text-slate-500">
                     {{ __('Manage communication with assigned students and keep each application conversation organized.') }}

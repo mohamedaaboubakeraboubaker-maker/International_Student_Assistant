@@ -17,16 +17,48 @@ class StudentProfileService
         ];
     }
 
+
+
+
+
+
+
+    public function store(User $user, array $data): Student
+    {
+    return Student::create([
+        'user_id' => $user->id,
+        'phone' => $data['phone'] ?? null,
+        'date_of_birth' => $data['date_of_birth'] ?? null,
+        'nationality' => $data['nationality'] ?? null,
+        'passport_number' => $data['passport_number'] ?? null,
+        'current_country' => $data['current_country'] ?? null,
+        'profile_image' => $data['profile_image'] ?? null,
+    ]);
+    }
+
+
+
     /**
      * @param  array<string, mixed>  $data
      */
-    public function update(User $user, array $data): Student
-    {
-        $student = $user->student()->firstOrNew();
-        $student->user()->associate($user);
-        $student->fill($data);
-        $student->save();
+    // public function update(User $user, array $data): Student
+    // {
+    //     $student = $user->student()->firstOrNew();
+    //     $student->user()->associate($user);
+    //     $student->fill($data);
+    //     $student->save();
 
-        return $student;
-    }
+    //     return $student;
+    // }
+
+
+        public function update(User $user, array $data): Student
+        {
+            return $user->student()->updateOrCreate(
+                ['user_id' => $user->id],
+                $data
+            );
+        }
+
+
 }

@@ -8,12 +8,15 @@ use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\HasMany;
 
+
+
 #[Fillable([
     'user_id',
     'phone',
     'specialization',
     'years_of_experience',
     'bio',
+    'profile_image'
 ])]
 class Assistant extends Model
 {
@@ -32,5 +35,11 @@ class Assistant extends Model
     public function assignments(): HasMany
     {
         return $this->hasMany(Assignment::class);
+    }
+    public function getProfileImageUrlAttribute()
+    {
+        return $this->profile_image
+            ? asset('storage/' . $this->profile_image)
+            : null;
     }
 }

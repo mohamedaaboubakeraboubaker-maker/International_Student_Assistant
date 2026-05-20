@@ -3,7 +3,7 @@
         <div class="flex items-center justify-between gap-4">
             <div>
                 <h2 class="font-semibold text-xl text-gray-800 leading-tight">
-                    {{ __('Messages') }}
+                    {{ __('Message') }}
                 </h2>
                 <p class="mt-1 text-sm text-slate-500">
                     {{ __('Stay aligned with your assigned assistants and keep application conversations in one place.') }}
@@ -60,6 +60,7 @@
                                         </p>
                                     @endif
                                     <p class="mt-2 line-clamp-2 text-sm text-slate-700">{{ $message->body }}</p>
+                                    {{-- <pre>{{ print_r($message->body, true) }}</pre> --}}
                                 </div>
 
                                 @if ($message->read_at === null)

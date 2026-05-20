@@ -4,7 +4,6 @@
             {{ __('Notifications') }}
         </h2>
     </x-slot>
-
     <div class="py-12">
         <div class="mx-auto max-w-5xl sm:px-6 lg:px-8">
             <div class="overflow-hidden rounded-lg border border-slate-200 bg-white shadow-sm">
@@ -25,7 +24,13 @@
                                     <span class="inline-flex rounded-full bg-amber-100 px-3 py-1 text-xs font-semibold text-amber-800">
                                         {{ __('Unread') }}
                                     </span>
+                                
+                                @elseif ($notification->read_at !== null) 
+                                    <span class="inline-flex rounded-full bg-amber-100 px-3 py-1 text-xs font-semibold text-amber-800">
+                                        {{ __('read') }}
+                                    </span>
                                 @endif
+                                
                             </div>
                         </a>
                     @empty

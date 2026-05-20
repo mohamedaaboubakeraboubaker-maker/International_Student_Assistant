@@ -22,14 +22,17 @@ use App\Http\Controllers\Student\NotificationController as StudentNotificationCo
 use App\Http\Controllers\Student\ProfileController as StudentProfileController;
 use App\Models\User;
 use Illuminate\Support\Facades\Route;
-
+use App\Http\Controllers\LanguageController;
 Route::get('/', function () {
     return view('welcome');
 });
-
+Route::post('/language/{locale}', [LanguageController::class, 'switch'])
+     ->name('language.switch');
 Route::middleware('auth')->group(function () {
-    Route::get('/dashboard', DashboardRedirectController::class)->name('dashboard');
 
+    
+    Route::get('/dashboard', DashboardRedirectController::class)->name('dashboard');
+  
     Route::get('/profile', [ProfileController::class, 'edit'])->name('profile');
     Route::patch('/profile', [ProfileController::class, 'update'])->name('profile.update');
     Route::delete('/profile', [ProfileController::class, 'destroy'])->name('profile.destroy');
@@ -46,10 +49,23 @@ kiscaca:
 → sonra role kontrol edilir
 → sonra controller çalışır
 */
+
+/*
+
+Route::middleware('auth')->group(function () {
+    Route::middleware(['auth', 'role:...'])
+
+*/ 
+
 Route::middleware(['auth', 'role:'.User::ROLE_STUDENT])->prefix('student')->name('student.')->group(function () {
     Route::get('/dashboard', StudentDashboardController::class)->name('dashboard');
-    Route::get('/profile', [StudentProfileController::class, 'edit'])->name('profile.edit');
-    Route::patch('/profile', [StudentProfileController::class, 'update'])->name('profile.update');
+    Route::get('/profile', [StudentProfileController::class, 'create'])
+    ->name('profile.create');
+    Route::post('/profile/store', [StudentProfileController::class, 'store'])
+    ->name('profile.store');
+    Route::get('/profile/edit', [StudentProfileController::class, 'edit'])
+    ->name('profile.edit');
+    Route::patch('/profile/update', [StudentProfileController::class, 'update'])->name('profile.update');
     Route::get('/applications', [StudentApplicationController::class, 'index'])->name('applications.index');
     Route::get('/applications/create', [StudentApplicationController::class, 'create'])->name('applications.create');
     Route::post('/applications', [StudentApplicationController::class, 'store'])->name('applications.store');
@@ -69,7 +85,11 @@ Route::middleware(['auth', 'role:'.User::ROLE_STUDENT])->prefix('student')->name
 
 Route::middleware(['auth', 'role:'.User::ROLE_ASSISTANT])->prefix('assistant')->name('assistant.')->group(function () {
     Route::get('/dashboard', AssistantDashboardController::class)->name('dashboard');
-    Route::get('/profile', [AssistantProfileController::class, 'edit'])->name('profile.edit');
+    Route::get('/profile', [AssistantProfileController::class, 'create'])->name('profile.create');
+    Route::post('/profile/store', [AssistantProfileController::class, 'store'])
+    ->name('profile.store');
+    
+    Route::get('/profile/edit', [AssistantProfileController::class, 'edit'])->name('profile.edit');
     Route::patch('/profile', [AssistantProfileController::class, 'update'])->name('profile.update');
     Route::get('/applications', [AssistantApplicationController::class, 'index'])->name('applications.index');
     Route::get('/applications/{application}', [AssistantApplicationController::class, 'show'])->name('applications.show');

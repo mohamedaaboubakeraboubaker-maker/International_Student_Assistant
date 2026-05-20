@@ -4,13 +4,6 @@
             <h2 class="font-semibold text-xl text-gray-800 leading-tight">
                 {{ __('Assistant Profile') }}
             </h2>
-
-            <a
-                href="{{ route('assistant.dashboard') }}"
-                class="inline-flex items-center rounded-md border border-slate-300 bg-white px-4 py-2 text-sm font-medium text-slate-700 shadow-sm transition hover:bg-slate-50"
-            >
-                {{ __('Back to Dashboard') }}
-            </a>
         </div>
     </x-slot>
 
@@ -78,15 +71,23 @@
                             <x-input-error class="mt-2" :messages="$errors->get('bio')" />
                         </div>
                     </div>
-
                     <div class="flex items-center gap-4">
-                        <x-primary-button>{{ __('Save Profile') }}</x-primary-button>
+                            <x-primary-button>
+                                {{ __('Save Profile') }}
+                            </x-primary-button>
 
-                        @if (session('status') === 'assistant-profile-updated')
-                            <p class="text-sm font-medium text-emerald-600">{{ __('Profile saved successfully.') }}</p>
-                        @endif
-                    </div>
+                            @if (session('status') === 'student-profile-created')
+                                <p class="text-sm font-medium text-emerald-600">
+                                    {{ __('Profile created successfully.') }}
+                                </p>
+                            @endif
+                            </div>                
                 </form>
+                    <div class="space-y-6 px-6 py-6">
+                            <div>
+                                @include('profile.partials.delete-user-form')
+                            </div>
+                    </div>
             </div>
         </div>
     </div>

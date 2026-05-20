@@ -26,4 +26,56 @@ class ProfileController extends Controller
             ->route('assistant.profile.edit')
             ->with('status', 'assistant-profile-updated');
     }
+
+
+    public function create():View{
+        return view('assistant.profile.CreateProfile');
+    } 
+    
+
+
+    
+    public function store(
+            Request $request,
+            AssistantProfileService $assistantProfileService
+        ): RedirectResponse {
+
+
+
+
+        
+        
+        $data = $request->validate([
+            'phone' => ['required', 'string', 'max:30'],
+            'specialization' => ['nullable', 'string', 'max:150'],
+            'years_of_experience' => ['nullable', 'integer', 'min:0', 'max:60'],
+            'bio' => ['nullable', 'string', 'max:2000'],
+            'profile_image' => [
+            'nullable', // sadece bu opsiyonel kalsın
+            'image',
+            'mimes:jpg,jpeg,png,webp',
+            'max:2048',]
+        ]);
+
+        $user = $request->user();
+
+        // profil resmi varsa kaydet
+        if ($request->hasFile('profile_image')) {
+
+            $photo = $request->file('profile_image');
+
+            
+            $photoPath = $photo->store(
+            'profile-photos/' . $user->id,
+            'public'
+            );
+            $data['profile_image'] = $photoPath;
+        }
+
+        $assistantProfileService->store($user, $data);
+
+        return redirect()
+        ->route('dashboard')
+        ->with('success', 'Assistant profile created successfully.');
+    }
 }

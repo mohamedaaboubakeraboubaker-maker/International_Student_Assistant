@@ -12,6 +12,8 @@ class StudentDashboardService
      *
      * @return array<string, mixed>
      */
+    
+    
     public function getDashboardData(User $user): array
     {
         $student = $user->student()
@@ -27,6 +29,8 @@ class StudentDashboardService
             ->latest()
             ->take(5)
             ->get();
+
+        $messageCount = $recentMessages->count();
 
         $recentNotifications = $user->notifications()
             ->latest()
@@ -49,6 +53,7 @@ class StudentDashboardService
                 ->values() ?? collect(),
             'recentMessages' => $recentMessages,
             'recentNotifications' => $recentNotifications,
+            'messageCount'=>$messageCount
         ];
     }
 
