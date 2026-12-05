@@ -1,5 +1,4 @@
 <div class="flex-shrink-0 border-t border-slate-800">
-
     {{-- Expanded --}}
     <div x-show="!sidebarCollapsed" class="flex items-center gap-3 px-4 py-3.5">
         <div class="w-8 h-8 rounded-full bg-indigo-500 flex items-center justify-center flex-shrink-0">

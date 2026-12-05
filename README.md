@@ -1,62 +1,112 @@
-<<<<<<< HEAD
-<p align="center"><a href="https://laravel.com" target="_blank"><img src="https://raw.githubusercontent.com/laravel/art/master/logo-lockup/5%20SVG/2%20CMYK/1%20Full%20Color/laravel-logolockup-cmyk-red.svg" width="400" alt="Laravel Logo"></a></p>
+# International Student Assistant
 
-<p align="center">
-<a href="https://github.com/laravel/framework/actions"><img src="https://github.com/laravel/framework/workflows/tests/badge.svg" alt="Build Status"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/dt/laravel/framework" alt="Total Downloads"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/v/laravel/framework" alt="Latest Stable Version"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/l/laravel/framework" alt="License"></a>
-</p>
+International Student Assistant is a web application for coordinating university applications for international students. It brings students, application assistants, and administrators into one place to manage applications, supporting documents, messages, and updates.
 
-## About Laravel
+## What it does
 
-Laravel is a web application framework with expressive, elegant syntax. We believe development must be an enjoyable and creative experience to be truly fulfilling. Laravel takes the pain out of development by easing common tasks used in many web projects, such as:
+- **Students** create a profile, browse and manage their applications, attach documents, message their assigned assistant, and read notifications.
+- **Assistants** review applications assigned to them, update application progress, download student documents, and communicate with students.
+- **Administrators** monitor applications, manage users and universities, assign assistants to students, and access application documents.
 
-- [Simple, fast routing engine](https://laravel.com/docs/routing).
-- [Powerful dependency injection container](https://laravel.com/docs/container).
-- Multiple back-ends for [session](https://laravel.com/docs/session) and [cache](https://laravel.com/docs/cache) storage.
-- Expressive, intuitive [database ORM](https://laravel.com/docs/eloquent).
-- Database agnostic [schema migrations](https://laravel.com/docs/migrations).
-- [Robust background job processing](https://laravel.com/docs/queues).
-- [Real-time event broadcasting](https://laravel.com/docs/broadcasting).
+Access to dashboards and workflows is role-based. After sign-in, the dashboard redirects the user to the area for their role. The application also includes account registration and login, profile management, and English, Turkish, and Arabic message translations.
 
-Laravel is accessible, powerful, and provides tools required for large, robust applications.
+## How it works
 
-## Learning Laravel
+The application is built with Laravel. Routes map requests to controllers; controllers use service classes for application operations and Eloquent models for data access. Blade templates render the interface, styled with Tailwind CSS and built through Vite.
 
-Laravel has the most extensive and thorough [documentation](https://laravel.com/docs) and video tutorial library of all modern web application frameworks, making it a breeze to get started with the framework.
+The main records are users, student and assistant profiles, universities, applications, assignments, documents, messages, and notifications. An application links a student to a university and can be assigned to an assistant. Documents are associated with applications, and messages and notifications support communication and status updates. Middleware restricts student, assistant, and administrator routes to the appropriate role.
 
-In addition, [Laracasts](https://laracasts.com) contains thousands of video tutorials on a range of topics including Laravel, modern PHP, unit testing, and JavaScript. Boost your skills by digging into our comprehensive video library.
+## Requirements
 
-You can also watch bite-sized lessons with real-world projects on [Laravel Learn](https://laravel.com/learn), where you will be guided through building a Laravel application from scratch while learning PHP fundamentals.
+- PHP 8.3 or later with the extensions required by Laravel 13
+- Composer
+- Node.js 16 or later and npm 8 or later
+- SQLite (the default database configuration), or another database supported by Laravel with matching `.env` settings
 
-## Agentic Development
+## Local setup
 
-Laravel's predictable structure and conventions make it ideal for AI coding agents like Claude Code, Cursor, and GitHub Copilot. Install [Laravel Boost](https://laravel.com/docs/ai) to supercharge your AI workflow:
+1. Clone the repository and enter the project directory.
+
+   ```bash
+   git clone <repository-url>
+   cd International_Student_Assistant
+   ```
+
+2. Install PHP dependencies and create your local environment file.
+
+   ```bash
+   composer install
+   cp .env.example .env
+   ```
+
+   On Windows Command Prompt, use `copy .env.example .env` instead of `cp`.
+
+3. Generate the application key and prepare the SQLite database. The default `.env.example` uses SQLite; create the database file if it does not exist.
+
+   ```bash
+   php artisan key:generate
+   ```
+
+   ```bash
+   # Linux/macOS
+   touch database/database.sqlite
+   ```
+
+   ```powershell
+   # PowerShell
+   New-Item -ItemType File -Force database/database.sqlite
+   ```
+
+   If you use another database, update the `DB_*` variables in `.env` and create that database first.
+
+4. Run migrations, install JavaScript dependencies, and build the frontend assets.
+
+   ```bash
+   php artisan migrate --seed
+   npm install
+   npm run build
+   ```
+
+5. Start the application.
+
+   ```bash
+   php artisan serve
+   ```
+
+   Visit [http://localhost:8000](http://localhost:8000). For frontend development with hot reload, run `npm run dev` in a second terminal.
+
+## Sample data
+
+The database seeder creates sample administrator and assistant accounts. It does not create student or university records. Review `database/seeders/DatabaseSeeder.php` for the local sample account details. Change or remove seeded credentials before deploying or sharing a live instance, and never use development credentials in production.
+
+New accounts can be registered through the application. For local development, use the registration flow to create a student account and complete its profile.
+
+## Tests
+
+Run the automated test suite with:
 
 ```bash
-composer require laravel/boost --dev
-
-php artisan boost:install
+php artisan test
 ```
 
-Boost provides your agent 15+ tools and skills that help agents build Laravel applications while following best practices.
+The tests cover authentication, role-specific dashboards and workflows, profiles, applications, documents, messages, notifications, assignments, universities, and database behavior.
 
-## Contributing
+## Project structure
 
-Thank you for considering contributing to the Laravel framework! The contribution guide can be found in the [Laravel documentation](https://laravel.com/docs/contributions).
+app/                 Models, controllers, middleware, services, and view components
+database/migrations/ Database schema
+database/seeders/    Local sample data
+resources/views/     Blade pages and layouts
+resources/css/       Stylesheets
+resources/js/        JavaScript entry point
+routes/              Web, authentication, and console routes
+tests/               Feature and unit tests
 
-## Code of Conduct
 
-In order to ensure that the Laravel community is welcoming to all, please review and abide by the [Code of Conduct](https://laravel.com/docs/contributions#code-of-conduct).
+## Security and configuration
 
-## Security Vulnerabilities
-
-If you discover a security vulnerability within Laravel, please send an e-mail to Taylor Otwell via [taylor@laravel.com](mailto:taylor@laravel.com). All security vulnerabilities will be promptly addressed.
+Keep `.env` local and do not commit secrets or real student data. Configure a production database, mail transport, storage, queue, and cache for the deployment environment. Uploaded documents may contain sensitive personal information; configure access-controlled storage and review retention and privacy requirements before using real student records.
 
 ## License
 
-The Laravel framework is open-sourced software licensed under the [MIT license](https://opensource.org/licenses/MIT).
-=======
-# -International_Student_Assistant_2
->>>>>>> 62070dbc06dcb15a4140e65fa10caba9f34928d5
+No license file is currently included. Until a license is added, all rights are reserved by the repository owner.

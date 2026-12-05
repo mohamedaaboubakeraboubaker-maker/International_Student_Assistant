@@ -39,7 +39,7 @@ return [
     'cta_button' => 'Hemen Kayıt Olun',
 
     // Footer
-    'footer_tagline'     => 'Türkiye\'de eğitim için güvenilir ortağınız',
+    'footer_tagline'     => 'yurt dışında eğitim için güvenilir ortağınız',
     'footer_contact'     => 'İletişim',
     'footer_social'      => 'Sosyal Medya',
     'footer_copyright'   => '© 2026 Student Assistant. Tüm hakları saklıdır.',
